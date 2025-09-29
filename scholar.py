@@ -71,6 +71,23 @@ def plot_frequency(df, search_term):
     plt.tight_layout()
     plt.show()
 
+def save_publication_frequency(df, search_term):
+    """
+    Output the number of publications per year to a file.
+    """
+    # remove quotes from the search term
+    search_term = search_term.replace('"', '')
+
+    # make the file name 
+    file_name = search_term + ".txt"
+    with open(file_name, 'w') as file:
+        for index, row in df.iterrows():
+            file.write(f"{row['Year']}, {row['Publications']}")
+            file.write("\n")
+        
+
+
+
 def main():
     # Get user input
     search_term = input("Enter your search term: ")
@@ -80,6 +97,7 @@ def main():
     # Fetch and plot the data
     df = fetch_scholar_frequency(search_term, start_year, end_year)
     plot_frequency(df, search_term)
+    save_publication_frequency(df, search_term)
 
 if __name__ == "__main__":
     main()
